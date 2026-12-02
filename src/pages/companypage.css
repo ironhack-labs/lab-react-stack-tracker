@@ -67,3 +67,10 @@
 .tech p {
     font-weight: bold;
 }
+
+.backButton {
+    color: black;
+    padding: 10px 15px;
+    border-radius: 10px;
+    background-color: rgb(196, 192, 192);
+}

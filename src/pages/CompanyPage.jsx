@@ -5,7 +5,6 @@ import { Link } from "react-router-dom";
 function CompanyPage({companies}) {
 
   let { companySlug } = useParams()
-  console.log(companySlug)
 
   return (
     <div className="generaPage">
@@ -29,7 +28,7 @@ function CompanyPage({companies}) {
           if (company.slug === companySlug) {
             return company.techStack.map((tech) => (
             <div key={crypto.randomUUID} className="tech">
-                <Link to={`/tech/${tech.slug}`} className="link">
+                <Link to={`/tech/${tech.slug}?company=${company.slug}`} className="link">
                   <div className="button">
                    <img src={tech.image} />
                   </div>
