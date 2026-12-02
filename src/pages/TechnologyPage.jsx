@@ -1,7 +1,7 @@
 function TechnologyPage() {
   return (
     <div>
-      <h1>TechnologyPage</h1>
+      <h3>Technology Details</h3>
     </div>
   );
 }

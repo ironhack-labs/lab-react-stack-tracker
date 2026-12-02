@@ -1,7 +1,7 @@
 function CompanyPage() {
   return (
     <div>
-      <h1>CompanyPage</h1>
+      <h3>Company Profile</h3>
     </div>
   );
 }
