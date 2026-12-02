@@ -13,7 +13,7 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<HomePage companies={Companies} />} />
-        <Route path="/company/:companySlug" element={<CompanyPage />} />
+        <Route path="/company/:companySlug" element={<CompanyPage companies={Companies} />} />
         <Route path="/tech/:slug" element={<TechnologyPage />} />
       </Routes>
     </div>
