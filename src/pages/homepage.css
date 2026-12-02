@@ -1,0 +1,34 @@
+.homePage {
+    display: flex;
+    flex-direction: column;
+}
+
+.companies {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.company {
+    width: 400px;
+    height: 300px;
+    background-color: rgb(247, 246, 246);
+    margin: 5px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid black;
+}
+
+.company p {
+    color: black;
+    font-weight: bold;
+    margin-bottom: 30px;
+    font-size: 1.2rem;
+}
+
+.company img {
+    height: 120px;
+    width: auto;
+}

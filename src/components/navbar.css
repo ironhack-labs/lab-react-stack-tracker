@@ -1,0 +1,10 @@
+.navbar {
+    display: flex;
+    align-items: center;
+    width: 100vw;
+    height: 60px;
+    color: white;
+    font-weight: bold;
+    padding: 0 20px;
+    background-color: rgb(99, 80, 198);
+}
