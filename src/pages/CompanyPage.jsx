@@ -6,8 +6,12 @@ function CompanyPage({companies}) {
 
   let { companySlug } = useParams()
 
+  if (!(companies.some((company) => company.slug === companySlug))) {
+    return <div>Company not found</div>
+  }
+
   return (
-    <div className="generaPage">
+    <div className="generalPage">
       <h3>Company Profile</h3>
       {companies.map((company) => {
        {if (company.slug === companySlug) {
@@ -27,7 +31,7 @@ function CompanyPage({companies}) {
         {companies.map((company) => {
           if (company.slug === companySlug) {
             return company.techStack.map((tech) => (
-            <div key={crypto.randomUUID} className="tech">
+            <div key={crypto.randomUUID()} className="tech">
                 <Link to={`/tech/${tech.slug}?company=${company.slug}`} className="link">
                   <div className="button">
                    <img src={tech.image} />

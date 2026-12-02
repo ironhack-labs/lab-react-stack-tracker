@@ -3,16 +3,18 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 function TechnologyPage({technologies}) {
 
   let { technologySlug } = useParams()
-  const [searchParams, setSearchParams] = useSearchParams()
+  const [searchParams] = useSearchParams()
 
   const company = searchParams.get("company")
+  const technology = technologies.find((technology) => (technology.slug === technologySlug))
+
+  if (!technology) {
+    return <div> Technology not found! </div>
+  }
 
   return (
     <div>
       <h3>Technology Details</h3>
-      {technologies.map((technology)=> {
-        {if (technology.slug === technologySlug) {
-          return (
             <div key={technology.id} className="companyPage">
             <img src={technology.image} alt={technology.name} />
             <div className="info"> 
@@ -21,10 +23,7 @@ function TechnologyPage({technologies}) {
               <p className="description"> {technology.description} </p>
             </div>
           </div> 
-          )
-        }}
-      })}
-      <Link to={`/company/${company}`} className="backButton"> Back </Link> 
+      {company && <Link to={`/company/${company}`} className="backButton"> Back </Link> }
     </div>
   );
 }
