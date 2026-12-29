@@ -1,42 +1,252 @@
-#root {
-  max-width: 1280px;
+/* Layout */
+
+.App {
+  min-height: 100vh;
+}
+
+.App main {
+  width: min(1200px, 100%);
   margin: 0 auto;
-  padding: 2rem;
+  padding: 48px 24px;
+}
+
+.App h1 {
+  margin: 0 0 32px;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.App h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Navbar */
+
+.App header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #0b101ce8;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.App nav {
+  max-width: 1200px;
+  min-height: 72px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  color: var(--text);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.brand span {
+  color: var(--primary);
+}
+
+.nav-label,
+.eyebrow {
+  color: var(--primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Homepage */
+
+.hero {
+  max-width: 800px;
+  margin-bottom: 40px;
+}
+
+.hero h1 {
+  margin: 12px 0 16px;
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.Home .list {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 20px;
+}
+
+/* Shared cards */
+
+.App .card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.App .card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  background: var(--surface-hover);
+}
+
+.App .card .thumb {
+  width: 72px;
+  height: 72px;
+  padding: 12px;
+  object-fit: contain;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.App .card .name {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.card-label {
+  color: var(--primary);
+  font-size: 0.75rem;
+}
+
+/* Company and technology profiles */
+
+.App .container {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+  padding: 32px;
+  margin-bottom: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.App .container > .thumb {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 24px;
+  object-fit: contain;
+  background: #f8fafc;
+  border-radius: 16px;
+}
+
+.App .description {
+  min-width: 0;
+}
+
+.App .description span {
+  color: var(--secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.App .description p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.App .description a {
+  overflow-wrap: anywhere;
+}
+
+/* Technology slider */
+
+.App .slider {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 8px 8px 24px;
+  margin: 16px 0 32px;
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--border) transparent;
+}
+
+.App .slider .card {
+  flex: 0 0 150px;
+  align-items: center;
   text-align: center;
+  scroll-snap-align: start;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.App .slider .thumb {
+  width: 64px;
+  height: 64px;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+/* Back link */
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  color: var(--primary);
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.back-link:hover {
+  background: var(--primary);
+  color: var(--background);
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .App main {
+    padding: 32px 16px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .App .container {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .App .container > .thumb {
+    width: 120px;
+  }
+
+  .nav-label {
+    display: none;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
+@media (prefers-reduced-motion: reduce) {
+  .App .card,
+  .back-link {
+    transition: none;
   }
-}
 
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
+  .App .card:hover {
+    transform: none;
+  }
 }
